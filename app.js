@@ -244,6 +244,151 @@ function renderScenes() {
     box.innerHTML = "";
 
     if (!scenes.length) {
+        box.innerHTML =
+            '<div class="empty">இன்னும் காட்சிகள் இல்லை.</div>';
+        return;
+    }
+
+    scenes.forEach((scene, index) => {
+
+        const div = document.createElement("div");
+        div.className = "scene";
+
+        const title = document.createElement("b");
+        title.textContent = `Scene ${index + 1}`;
+
+        // Scene Name
+        const name = document.createElement("input");
+        name.value = scene.name;
+        name.placeholder = "Scene title";
+
+        // Story Prompt
+        const prompt = document.createElement("textarea");
+        prompt.rows = 3;
+        prompt.value = scene.prompt;
+        prompt.placeholder = "Scene story and action";
+
+        // Image Prompt
+        const imageLabel = document.createElement("b");
+        imageLabel.textContent = "🖼️ AI Image Prompt";
+
+        const imagePrompt = document.createElement("textarea");
+        imagePrompt.rows = 6;
+        imagePrompt.value = scene.imagePrompt || "";
+        imagePrompt.placeholder = "Generated Image Prompt";
+
+        // Generate Button
+        const generate = document.createElement("button");
+        generate.className = "primary";
+        generate.textContent = "🎨 Generate Image Prompt";
+
+        generate.onclick = function () {
+
+            const character = getCharacterConsistency();
+
+            scene.imagePrompt = `
+Create a highly realistic cinematic movie image.
+
+SCENE:
+${scene.name}
+
+STORY:
+${scene.prompt}
+
+VISUAL STYLE:
+Professional film cinematography,
+realistic environment, detailed background,
+natural lighting, cinematic composition,
+high quality, realistic textures.
+
+CAMERA:
+Choose a suitable cinematic camera angle,
+lens and framing for this scene.
+
+CHARACTER CONSISTENCY:
+${character || "Maintain consistent character appearance."}
+
+IMPORTANT:
+Keep the character's face, hairstyle,
+costume and physical appearance consistent.
+Do not change character identity.
+`;
+
+            imagePrompt.value = scene.imagePrompt;
+
+        };
+
+        // Copy Button
+        const copy = document.createElement("button");
+        copy.className = "secondary";
+        copy.textContent = "📋 Copy Image Prompt";
+
+        copy.onclick = async function () {
+
+            if (!scene.imagePrompt) {
+                alert("முதலில் Generate Image Prompt அழுத்துங்கள்.");
+                return;
+            }
+
+            try {
+                await navigator.clipboard.writeText(
+                    scene.imagePrompt
+                );
+
+                alert("Image Prompt Copied! 🎉");
+
+            } catch (error) {
+                imagePrompt.focus();
+                imagePrompt.select();
+                alert("Prompt-ஐ Select செய்து Copy செய்யுங்கள்.");
+            }
+
+        };
+
+        // Remove Button
+        const remove = document.createElement("button");
+        remove.className = "secondary";
+        remove.textContent = "Remove Scene";
+
+        name.oninput = e => {
+            scene.name = e.target.value;
+        };
+
+        prompt.oninput = e => {
+            scene.prompt = e.target.value;
+        };
+
+        imagePrompt.oninput = e => {
+            scene.imagePrompt = e.target.value;
+        };
+
+        remove.onclick = function () {
+            scenes.splice(index, 1);
+            renderScenes();
+        };
+
+        div.append(
+            title,
+            name,
+            prompt,
+            imageLabel,
+            imagePrompt,
+            generate,
+            copy,
+            remove
+        );
+
+        box.appendChild(div);
+
+    });
+
+}
+
+    const box = $("sceneList");
+
+    box.innerHTML = "";
+
+    if (!scenes.length) {
 
         box.innerHTML =
             '<div class="empty">இன்னும் காட்சிகள் இல்லை.</div>';
