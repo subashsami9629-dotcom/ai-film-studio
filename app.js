@@ -182,6 +182,7 @@ const imageInput = document.getElementById("characterImage");
 const previewBox = document.getElementById("characterPreview");
 
 imageInput.onchange = function () {
+
     const file = this.files[0];
 
     if (!file) return;
@@ -193,19 +194,28 @@ imageInput.onchange = function () {
 
     const reader = new FileReader();
 
-    reader.onload = function () {
+    reader.onload = function (event) {
+
+        characterImageData = event.target.result;
+
+        previewBox.innerHTML = "";
+
         const img = document.createElement("img");
 
-        img.onload = function () {
-            previewBox.innerHTML = "";
-            img.style.width = "100%";
-            img.style.maxWidth = "300px";
-            img.style.borderRadius = "12px";
+        img.src = characterImageData;
+        img.alt = "Character Preview";
 
-            previewBox.appendChild(img);
-        };
+        img.style.width = "100%";
+        img.style.maxWidth = "300px";
+        img.style.height = "auto";
+        img.style.borderRadius = "12px";
+        img.style.display = "block";
 
-        img.src = reader.result;
+        previewBox.appendChild(img);
+    };
+
+    reader.onerror = function () {
+        alert("Image loading failed. Try another image.");
     };
 
     reader.readAsDataURL(file);
