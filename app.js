@@ -9,7 +9,42 @@ if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=load
 $('speak').onclick=()=>{if(!('speechSynthesis'in window)){alert('இந்த browser Text-to-Speech ஆதரிக்கவில்லை.');return;}const text=$('voiceText').value.trim();if(!text){alert('முதலில் உரையை உள்ளிடுங்கள்.');return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ta-IN';u.rate=Number($('rate').value);const v=speechSynthesis.getVoices().find(x=>x.name===$('voiceSelect').value);if(v)u.voice=v;speechSynthesis.speak(u)};
 $('stopSpeak').onclick=()=>speechSynthesis?.cancel();
 $('clips').onchange=e=>{const box=$('clipList');box.innerHTML='';[...e.target.files].forEach(f=>{const d=document.createElement('div');d.className='clip';d.textContent=`🎞️ ${f.name} · ${(f.size/1048576).toFixed(1)} MB`;box.append(d)})};
-$('saveProject').onclick=()=>{const data={title:$('title').value,story:$('story').value,duration:$('duration').value,genre:$('genre').value,scenes,exportQuality:$('quality').value};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ai-film-studio-project.json';a.click();URL.revokeObjectURL(a.href)};
+$('saveProject').onclick = () => {
+
+    let character = null;
+
+    try {
+        character = JSON.parse(
+            localStorage.getItem("aiFilmCharacter")
+        );
+    } catch (error) {
+        character = null;
+    }
+
+    const data = {
+        title: $('title').value,
+        story: $('story').value,
+        duration: $('duration').value,
+        genre: $('genre').value,
+        scenes: scenes,
+        character: character,
+        exportQuality: $('quality').value
+    };
+
+    const blob = new Blob(
+        [JSON.stringify(data, null, 2)],
+        { type: 'application/json' }
+    );
+
+    const a = document.createElement('a');
+
+    a.href = URL.createObjectURL(blob);
+    a.download = 'ai-film-studio-project.json';
+
+    a.click();
+
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};const data={title:$('title').value,story:$('story').value,duration:$('duration').value,genre:$('genre').value,scenes,exportQuality:$('quality').value};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ai-film-studio-project.json';a.click();URL.revokeObjectURL(a.href)};
 let installPrompt;$('installBtn').onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').hidden=true}};
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').hidden=false});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
