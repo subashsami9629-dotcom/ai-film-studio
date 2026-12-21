@@ -176,3 +176,37 @@ if (savedCharacter) {
         console.log("Character loading failed");
     }
 }
+// CHARACTER IMAGE PREVIEW FIX
+
+const imageInput = document.getElementById("characterImage");
+const previewBox = document.getElementById("characterPreview");
+
+imageInput.onchange = function () {
+    const file = this.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select an image.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function () {
+        const img = document.createElement("img");
+
+        img.onload = function () {
+            previewBox.innerHTML = "";
+            img.style.width = "100%";
+            img.style.maxWidth = "300px";
+            img.style.borderRadius = "12px";
+
+            previewBox.appendChild(img);
+        };
+
+        img.src = reader.result;
+    };
+
+    reader.readAsDataURL(file);
+};
