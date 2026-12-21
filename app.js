@@ -350,8 +350,10 @@ $("makeScenes").onclick = function () {
         name: `Scene ${index + 1}`,
 
         prompt:
-            `${story}\nScene ${index + 1}: Location, Character, Action, Camera Movement and Lighting.`
+    `${story}
+Scene ${index + 1}: Location, Character, Action, Camera Movement and Lighting.
 
+${getCharacterConsistency()}`
     }));
 
     renderScenes();
