@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101020">
+<title>AI Film Studio</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0b0b16;color:#f6f4ff;font-family:system-ui,-apple-system,"Noto Sans Tamil",sans-serif}header{height:64px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #29283c;background:#101020;position:sticky;top:0;z-index:3}.brand{font-weight:900;letter-spacing:1px}.brand span{background:linear-gradient(90deg,#9b8cff,#50d6c6);background-clip:text;color:transparent}button{border:0;border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer;color:#fff;background:#34334b}.hero{padding:42px 5% 28px;background:radial-gradient(ellipse at 80% 10%,#39306d 0,transparent 45%),linear-gradient(120deg,#15152a,#0b0b16)}.eyebrow{font-size:12px;letter-spacing:2px;color:#aaa1ff}.hero h1{font-size:clamp(32px,7vw,56px);line-height:1.2;margin:8px 0}.hero em{font-style:normal;color:#8fddda}.hero p{color:#c3c0d6;max-width:650px}.tabs{display:flex;gap:8px;padding:12px 5%;overflow:auto;background:#111120;position:sticky;top:64px;z-index:2}.tab{white-space:nowrap}.tab.active,.primary{background:linear-gradient(100deg,#7458ef,#2baea6)}main{max-width:980px;margin:auto}.panel{display:none;padding:26px 5% 40px}.panel.active{display:block}.panel h2{font-size:25px;margin:0 0 8px}.muted,.hint{color:#aaa8bf}.hint{font-size:13px;line-height:1.6;margin-top:16px}.panel label{display:block;font-weight:650;margin:16px 0;color:#ddd9f0}.panel input:not([type=file]):not([type=range]),textarea,select{display:block;width:100%;margin-top:8px;padding:13px;border:1px solid #393750;border-radius:11px;background:#171729;color:#fff;font:inherit}.row{display:flex;gap:12px;align-items:end}.row>*{flex:1;min-width:0}.row button{flex:0 0 auto}.secondary{background:#393750}.scene-list{display:grid;gap:12px;margin-top:18px}.scene,.clip{background:#171729;border:1px solid #34334b;border-radius:14px;padding:15px}.scene input,.scene textarea{margin-top:8px}.empty{color:#aaa8bf;padding:22px;border:1px dashed #4b4964;border-radius:12px}.upload{display:block;padding:22px;border:1px dashed #6a62a1;border-radius:14px;text-align:center;background:#171729}.upload input{display:block;margin:12px auto 0;max-width:100%}footer{text-align:center;color:#77748f;padding:28px;border-top:1px solid #29283c;font-size:12px}@media(max-width:600px){.row{display:block}.row>*{width:100%}.row button{width:100%;margin-top:8px}.tabs{padding-left:4%;padding-right:4%}}
+</style>
+</head>
+<body>
+<header><div class="brand">🎬 <span>AI FILM STUDIO</span></div><button id="installBtn" hidden>Install App</button></header>
+<main>
+<section class="hero"><p class="eyebrow">YOUR CREATIVE WORKSPACE</p><h1>உன் கற்பனைக்கு<br><em>திரைப்பட வடிவம்</em></h1><p>Script எழுதுங்கள் · Scenes அமைக்குங்கள் · Tamil voice கேளுங்கள் · Clips-ஐ ஒழுங்குபடுத்துங்கள்</p></section>
+<nav class="tabs">
+<button class="tab active" data-tab="script">📝 Script</button><button class="tab" data-tab="scenes">🎞️ Scenes</button><button class="tab" data-tab="voice">🗣️ Tamil Voice</button><button class="tab" data-tab="edit">✂️ Edit & Export</button>
+</nav>
+<section id="script" class="panel active">
+<h2>AI Script Writer</h2><p class="muted">உங்கள் கதையை எழுதுங்கள். 10 நிமிட வீடியோவுக்கான காட்சி திட்டத்தை உருவாக்கலாம்.</p>
+<label>கதையின் தலைப்பு<input id="title" placeholder="எ.கா. ஒரு அழகான பயணம்"></label>
+<label>கதை / கருத்து<textarea id="story" rows="6" placeholder="உங்கள் கதையை இங்கே எழுதுங்கள்..."></textarea></label>
+<div class="row"><label>வீடியோ நீளம்<select id="duration"><option>1 minute</option><option>3 minutes</option><option selected>10 minutes</option></select></label><label>வகை<select id="genre"><option>Cinematic</option><option>Short film</option><option>Documentary</option><option>Promo</option><option>Family story</option></select></label></div>
+<button class="primary" id="makeScenes">காட்சி திட்டம் உருவாக்கு</button>
+<p class="hint">குறிப்பு: இந்த ஆரம்ப பதிப்பில் script-ஐ நீங்களே எழுதலாம். AI script API பின்னர் இணைக்கப்படும்.</p>
+</section>
+<section id="scenes" class="panel">
+<h2>Scene Builder</h2><p class="muted">ஒவ்வொரு காட்சிக்கும் prompt மற்றும் வீடியோ கிளிப் சேர்க்கவும்.</p>
+<div class="row"><input id="sceneName" placeholder="Scene பெயர்"><button class="primary" id="addScene">+ Scene சேர்க்க</button></div>
+<div id="sceneList" class="scene-list"><div class="empty">இன்னும் காட்சிகள் இல்லை. முதலில் ஒரு Scene சேர்க்கவும்.</div></div>
+</section>
+<section id="voice" class="panel">
+<h2>Tamil AI Voice</h2><p class="muted">உங்கள் script-ஐ சாதனத்தில் கிடைக்கும் Text-to-Speech குரலில் கேட்கலாம்.</p>
+<label>Voice-over உரை<textarea id="voiceText" rows="6" placeholder="தமிழ் உரையை இங்கே paste செய்யுங்கள்..."></textarea></label>
+<div class="row"><label>குரல்<select id="voiceSelect"><option value="">Default Tamil voice</option></select></label><label>வேகம்<input id="rate" type="range" min=".7" max="1.2" step=".1" value="1"></label></div>
+<div class="row"><button class="primary" id="speak">▶ கேட்க</button><button class="secondary" id="stopSpeak">■ நிறுத்து</button></div>
+<p class="hint" id="voiceStatus">Tamil voice கிடைப்பது உங்கள் Android/browser-ல் நிறுவப்பட்டுள்ள குரல்களைப் பொறுத்தது.</p>
+</section>
+<section id="edit" class="panel">
+<h2>Video Editing & Export</h2><p class="muted">உங்கள் வீடியோ கிளிப்புகளைத் தேர்வு செய்து பட்டியலிடலாம். இந்த starter version-ல் முழுமையான multi-track rendering இன்னும் இணைக்கப்படவில்லை.</p>
+<label class="upload">📁 வீடியோ கிளிப்புகளைத் தேர்வு<input id="clips" type="file" accept="video/*" multiple></label>
+<div id="clipList" class="scene-list"></div>
+<div class="row"><label>Export quality<select id="quality"><option>720p</option><option selected>1080p</option><option>4K (device/provider dependent)</option></select></label><label>Target length<select><option>1 minute</option><option>3 minutes</option><option selected>10 minutes</option></select></label></div>
+<button class="primary" id="saveProject">Project details download</button>
+<p class="hint">Text-to-video / image-to-video generation, music library, transitions மற்றும் final MP4 rendering-க்கு வெளிப்புற இலவச/Free-tier AI சேவை மற்றும் rendering backend இணைப்பு தேவை. API இல்லாமல் இவை உண்மையாக உருவாகும் என்று இந்த prototype கூறாது.</p>
+</section>
+<footer>AI FILM STUDIO · Starter PWA · Android friendly</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')}));
+let scenes=[];
+function renderScenes(){const box=$('sceneList');box.innerHTML='';if(!scenes.length){box.innerHTML='<div class="empty">இன்னும் காட்சிகள் இல்லை.</div>';return;}scenes.forEach((s,i)=>{const d=document.createElement('div');d.className='scene';d.innerHTML=`<b>Scene ${i+1}</b><input aria-label="Scene title" value="${s.name.replaceAll('"','&quot;')}" placeholder="Scene title"><textarea rows="3" placeholder="Visual prompt / action / camera angle">${s.prompt||''}</textarea><button class="secondary">Remove scene</button>`;const inputs=d.querySelectorAll('input,textarea');inputs[0].oninput=e=>s.name=e.target.value;inputs[1].oninput=e=>s.prompt=e.target.value;d.querySelector('button').onclick=()=>{scenes.splice(i,1);renderScenes()};box.append(d)})}
+$('addScene').onclick=()=>{scenes.push({name:$('sceneName').value||`Scene ${scenes.length+1}`,prompt:''});$('sceneName').value='';renderScenes()};
+$('makeScenes').onclick=()=>{const n=$('duration').value==='10 minutes'?10:$('duration').value==='3 minutes'?3:1;const story=$('story').value.trim();if(!story){alert('முதலில் கதையின் கருத்தை எழுதுங்கள்.');return;}scenes=Array.from({length:n},(_,i)=>({name:`Scene ${i+1} — ${Math.round((i/n)*100)}%`,prompt:`${story}\\nகாட்சி ${i+1}: முக்கிய செயல், இடம், கதாபாத்திரம், camera movement மற்றும் lighting விவரங்களை எழுதுங்கள்.`}));renderScenes();document.querySelector('[data-tab="scenes"]').click()};
+function loadVoices(){if(!('speechSynthesis'in window))return;const list=speechSynthesis.getVoices();$('voiceSelect').innerHTML='<option value="">Default available voice</option>';list.filter(v=>v.lang.toLowerCase().startsWith('ta')).forEach(v=>{const o=document.createElement('option');o.value=v.name;o.textContent=`${v.name} (${v.lang})`; $('voiceSelect').append(o)});$('voiceStatus').textContent=list.some(v=>v.lang.toLowerCase().startsWith('ta'))?'Tamil voice கிடைத்துள்ளது.':'இந்த browser-ல் Tamil voice பட்டியலில் இல்லை. Android Text-to-Speech settings-ல் Tamil voice நிறுவிப் பாருங்கள்.'}
+if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+$('speak').onclick=()=>{if(!('speechSynthesis'in window)){alert('இந்த browser Text-to-Speech ஆதரிக்கவில்லை.');return;}const text=$('voiceText').value.trim();if(!text){alert('முதலில் உரையை உள்ளிடுங்கள்.');return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ta-IN';u.rate=Number($('rate').value);const v=speechSynthesis.getVoices().find(x=>x.name===$('voiceSelect').value);if(v)u.voice=v;speechSynthesis.speak(u)};
+$('stopSpeak').onclick=()=>speechSynthesis?.cancel();
+$('clips').onchange=e=>{const box=$('clipList');box.innerHTML='';[...e.target.files].forEach(f=>{const d=document.createElement('div');d.className='clip';d.textContent=`🎞️ ${f.name} · ${(f.size/1048576).toFixed(1)} MB`;box.append(d)})};
+$('saveProject').onclick=()=>{const data={title:$('title').value,story:$('story').value,duration:$('duration').value,genre:$('genre').value,scenes,exportQuality:$('quality').value};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ai-film-studio-project.json';a.click();URL.revokeObjectURL(a.href)};
+let installPrompt;$('installBtn').onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').hidden=true}};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').hidden=false});
+// Single-file edition: service-worker/PWA offline installation requires separate files.
+</script>
+</body></html>
