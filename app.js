@@ -81,7 +81,7 @@ characterImage.addEventListener("change", function () {
 
     const img = document.createElement("img");
 
-    img.src = previewURL;
+
 
     img.style.width = "100%";
     img.style.maxWidth = "300px";
@@ -107,7 +107,7 @@ characterImage.addEventListener("change", function () {
         URL.revokeObjectURL(previewURL);
 
     };
-
+img.src = previewURL;
     const reader = new FileReader();
 
     reader.onload = function (event) {
