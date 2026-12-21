@@ -48,14 +48,17 @@ $('saveProject').onclick = () => {
 let installPrompt;$('installBtn').onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').hidden=true}};
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').hidden=false});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-// CHARACTER STUDIO
+// CHARACTER STUDIO - FIXED VERSION
 
 let characterImageData = "";
 
 const characterImage = document.getElementById("characterImage");
 const characterPreview = document.getElementById("characterPreview");
+const saveCharacter = document.getElementById("saveCharacter");
 
+// Image Preview Function
 function showCharacterImage(data) {
+
     characterPreview.innerHTML = "";
 
     if (!data) {
@@ -64,19 +67,31 @@ function showCharacterImage(data) {
     }
 
     const img = document.createElement("img");
+
     img.src = data;
     img.alt = "Character Preview";
+
     img.style.width = "100%";
     img.style.maxWidth = "300px";
+    img.style.height = "auto";
+    img.style.objectFit = "contain";
     img.style.borderRadius = "12px";
+    img.style.display = "block";
+    img.style.margin = "auto";
+
+    img.onerror = function() {
+        characterPreview.textContent =
+            "Image Preview Failed!";
+    };
 
     characterPreview.appendChild(img);
 }
-// Image Preview - Updated
 
-characterImage.addEventListener("change", function () {
 
-    const file = this.files[0];
+// IMAGE UPLOAD
+characterImage.addEventListener("change", function(event) {
+
+    const file = event.target.files[0];
 
     if (!file) return;
 
@@ -87,41 +102,58 @@ characterImage.addEventListener("change", function () {
 
     const reader = new FileReader();
 
-    reader.onload = function (e) {
+    reader.onload = function(event) {
 
-        characterImageData = e.target.result;
+        characterImageData = event.target.result;
 
         showCharacterImage(characterImageData);
 
     };
 
-    reader.onerror = function () {
-        alert("Image loading failed. Try another image.");
+    reader.onerror = function() {
+
+        alert("Image loading failed!");
+
     };
 
     reader.readAsDataURL(file);
 
 });
-// Save Character
-document.getElementById("saveCharacter").onclick = function () {
+
+
+// SAVE CHARACTER
+saveCharacter.addEventListener("click", function() {
 
     const character = {
+
         name: document.getElementById("characterName").value,
+
         age: document.getElementById("characterAge").value,
+
         gender: document.getElementById("characterGender").value,
+
         face: document.getElementById("characterFace").value,
+
         hair: document.getElementById("characterHair").value,
+
         costume: document.getElementById("characterCostume").value,
+
         description: document.getElementById("characterDescription").value,
+
         image: characterImageData
+
     };
 
     if (!character.name.trim()) {
+
         alert("முதலில் Character Name உள்ளிடுங்கள்.");
+
         return;
+
     }
 
     try {
+
         localStorage.setItem(
             "aiFilmCharacter",
             JSON.stringify(character)
@@ -129,30 +161,46 @@ document.getElementById("saveCharacter").onclick = function () {
 
         alert("Character Successfully Saved! 🎉");
 
-    } catch (error) {
-        alert("Storage Full! சிறிய Image ஒன்றைத் தேர்வு செய்யுங்கள்.");
-    }
-};
+    } catch(error) {
 
-// Load Saved Character
+        alert("Storage Full! சிறிய Image தேர்வு செய்யுங்கள்.");
+
+    }
+
+});
+
+
+// LOAD SAVED CHARACTER
 const savedCharacter = localStorage.getItem("aiFilmCharacter");
 
 if (savedCharacter) {
+
     try {
+
         const c = JSON.parse(savedCharacter);
 
         document.getElementById("characterName").value = c.name || "";
+
         document.getElementById("characterAge").value = c.age || "";
+
         document.getElementById("characterGender").value = c.gender || "Male";
+
         document.getElementById("characterFace").value = c.face || "";
+
         document.getElementById("characterHair").value = c.hair || "Short Hair";
+
         document.getElementById("characterCostume").value = c.costume || "Casual Dress";
+
         document.getElementById("characterDescription").value = c.description || "";
 
         characterImageData = c.image || "";
+
         showCharacterImage(characterImageData);
 
-    } catch (error) {
-        console.log("Character loading failed");
+    } catch(error) {
+
+        console.log("Character loading failed", error);
+
     }
+
 }
