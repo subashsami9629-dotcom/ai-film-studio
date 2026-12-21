@@ -326,42 +326,92 @@ $("addScene").onclick = function () {
 };
 
 
-// MAKE SCENES
+// MAKE SCENES - AUTOMATIC STORY ARRANGEMENT
 
 $("makeScenes").onclick = function () {
 
     const story = $("story").value.trim();
 
     if (!story) {
-
-        alert("முதலில் கதையின் கருத்தை எழுதுங்கள்.");
-
+        alert("முதலில் கதையை எழுதுங்கள்.");
         return;
     }
 
     const duration = $("duration").value;
 
-    const count =
+    const maxScenes =
         duration === "10 minutes" ? 10 :
         duration === "3 minutes" ? 3 : 1;
 
-    scenes = Array.from({ length: count }, (_, index) => ({
+    // Split story into sentences and paragraphs
 
-        name: `Scene ${index + 1}`,
+    const storyParts = story
+        .replace(/\n+/g, ". ")
+        .split(/(?<=[.!?।])\s+/)
+        .map(part => part.trim())
+        .filter(part => part.length > 0);
 
-        prompt:
-    `${story}
-Scene ${index + 1}: Location, Character, Action, Camera Movement and Lighting.
+    if (!storyParts.length) {
+        alert("கதையை மீண்டும் சரிபார்க்கவும்.");
+        return;
+    }
 
-${getCharacterConsistency()}`
-    }));
+    // Decide scene count
+
+    const sceneCount = Math.min(
+        maxScenes,
+        storyParts.length
+    );
+
+    // Automatically arrange story scenes
+
+    scenes = [];
+
+    for (let i = 0; i < sceneCount; i++) {
+
+        const start = Math.floor(
+            i * storyParts.length / sceneCount
+        );
+
+        const end = Math.floor(
+            (i + 1) * storyParts.length / sceneCount
+        );
+
+        const sceneStory = storyParts
+            .slice(start, end)
+            .join(" ");
+
+        scenes.push({
+
+            name: `Scene ${i + 1}`,
+
+            prompt: `
+SCENE ${i + 1}
+
+STORY:
+${sceneStory}
+
+VISUAL DIRECTION:
+Show the events in the correct story order.
+Create suitable character actions,
+background, location, camera movement
+and cinematic lighting.
+
+${getCharacterConsistency()}
+`
+        });
+
+    }
 
     renderScenes();
 
-    document.querySelector('[data-tab="scenes"]').click();
+    document.querySelector(
+        '[data-tab="scenes"]'
+    ).click();
+
+    alert("Automatic Scenes Created Successfully! 🎬");
 
 };
-
 
 // ===============================
 // TAMIL VOICE
