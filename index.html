@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101020"><link rel="manifest" href="manifest.json">
+<title>AI Film Studio</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand">🎬 <span>AI FILM STUDIO</span></div><button id="installBtn" hidden>Install App</button></header>
+<main>
+<section class="hero"><p class="eyebrow">YOUR CREATIVE WORKSPACE</p><h1>உன் கற்பனைக்கு<br><em>திரைப்பட வடிவம்</em></h1><p>Script எழுதுங்கள் · Scenes அமைக்குங்கள் · Tamil voice கேளுங்கள் · Clips-ஐ ஒழுங்குபடுத்துங்கள்</p></section>
+<nav class="tabs">
+<button class="tab active" data-tab="script">📝 Script</button><button class="tab" data-tab="scenes">🎞️ Scenes</button><button class="tab" data-tab="voice">🗣️ Tamil Voice</button><button class="tab" data-tab="edit">✂️ Edit & Export</button>
+</nav>
+<section id="script" class="panel active">
+<h2>AI Script Writer</h2><p class="muted">உங்கள் கதையை எழுதுங்கள். 10 நிமிட வீடியோவுக்கான காட்சி திட்டத்தை உருவாக்கலாம்.</p>
+<label>கதையின் தலைப்பு<input id="title" placeholder="எ.கா. ஒரு அழகான பயணம்"></label>
+<label>கதை / கருத்து<textarea id="story" rows="6" placeholder="உங்கள் கதையை இங்கே எழுதுங்கள்..."></textarea></label>
+<div class="row"><label>வீடியோ நீளம்<select id="duration"><option>1 minute</option><option>3 minutes</option><option selected>10 minutes</option></select></label><label>வகை<select id="genre"><option>Cinematic</option><option>Short film</option><option>Documentary</option><option>Promo</option><option>Family story</option></select></label></div>
+<button class="primary" id="makeScenes">காட்சி திட்டம் உருவாக்கு</button>
+<p class="hint">குறிப்பு: இந்த ஆரம்ப பதிப்பில் script-ஐ நீங்களே எழுதலாம். AI script API பின்னர் இணைக்கப்படும்.</p>
+</section>
+<section id="scenes" class="panel">
+<h2>Scene Builder</h2><p class="muted">ஒவ்வொரு காட்சிக்கும் prompt மற்றும் வீடியோ கிளிப் சேர்க்கவும்.</p>
+<div class="row"><input id="sceneName" placeholder="Scene பெயர்"><button class="primary" id="addScene">+ Scene சேர்க்க</button></div>
+<div id="sceneList" class="scene-list"><div class="empty">இன்னும் காட்சிகள் இல்லை. முதலில் ஒரு Scene சேர்க்கவும்.</div></div>
+</section>
+<section id="voice" class="panel">
+<h2>Tamil AI Voice</h2><p class="muted">உங்கள் script-ஐ சாதனத்தில் கிடைக்கும் Text-to-Speech குரலில் கேட்கலாம்.</p>
+<label>Voice-over உரை<textarea id="voiceText" rows="6" placeholder="தமிழ் உரையை இங்கே paste செய்யுங்கள்..."></textarea></label>
+<div class="row"><label>குரல்<select id="voiceSelect"><option value="">Default Tamil voice</option></select></label><label>வேகம்<input id="rate" type="range" min=".7" max="1.2" step=".1" value="1"></label></div>
+<div class="row"><button class="primary" id="speak">▶ கேட்க</button><button class="secondary" id="stopSpeak">■ நிறுத்து</button></div>
+<p class="hint" id="voiceStatus">Tamil voice கிடைப்பது உங்கள் Android/browser-ல் நிறுவப்பட்டுள்ள குரல்களைப் பொறுத்தது.</p>
+</section>
+<section id="edit" class="panel">
+<h2>Video Editing & Export</h2><p class="muted">உங்கள் வீடியோ கிளிப்புகளைத் தேர்வு செய்து பட்டியலிடலாம். இந்த starter version-ல் முழுமையான multi-track rendering இன்னும் இணைக்கப்படவில்லை.</p>
+<label class="upload">📁 வீடியோ கிளிப்புகளைத் தேர்வு<input id="clips" type="file" accept="video/*" multiple></label>
+<div id="clipList" class="scene-list"></div>
+<div class="row"><label>Export quality<select id="quality"><option>720p</option><option selected>1080p</option><option>4K (device/provider dependent)</option></select></label><label>Target length<select><option>1 minute</option><option>3 minutes</option><option selected>10 minutes</option></select></label></div>
+<button class="primary" id="saveProject">Project details download</button>
+<p class="hint">Text-to-video / image-to-video generation, music library, transitions மற்றும் final MP4 rendering-க்கு வெளிப்புற இலவச/Free-tier AI சேவை மற்றும் rendering backend இணைப்பு தேவை. API இல்லாமல் இவை உண்மையாக உருவாகும் என்று இந்த prototype கூறாது.</p>
+</section>
+<footer>AI FILM STUDIO · Starter PWA · Android friendly</footer>
+</main>
+<script src="app.js"></script>
+</body></html>
