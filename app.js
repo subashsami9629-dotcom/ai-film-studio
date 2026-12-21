@@ -72,7 +72,36 @@ function showCharacterImage(data) {
 
     characterPreview.appendChild(img);
 }
+// Image Preview - Updated
 
+characterImage.addEventListener("change", function () {
+
+    const file = this.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select a valid image.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function (e) {
+
+        characterImageData = e.target.result;
+
+        showCharacterImage(characterImageData);
+
+    };
+
+    reader.onerror = function () {
+        alert("Image loading failed. Try another image.");
+    };
+
+    reader.readAsDataURL(file);
+
+});
 // Save Character
 document.getElementById("saveCharacter").onclick = function () {
 
