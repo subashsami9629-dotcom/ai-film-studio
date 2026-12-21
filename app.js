@@ -21,7 +21,43 @@ document.querySelectorAll(".tab").forEach(button => {
     });
 });
 
+// ===============================
+// CHARACTER CONSISTENCY
+// ===============================
 
+function getCharacterConsistency() {
+
+    let character = null;
+
+    try {
+        character = JSON.parse(
+            localStorage.getItem("aiFilmCharacter")
+        );
+    } catch (error) {
+        character = null;
+    }
+
+    if (!character) return "";
+
+    return `
+CHARACTER CONSISTENCY RULES:
+
+Character Name: ${character.name}
+Age: ${character.age}
+Gender: ${character.gender}
+Face: ${character.face}
+Hair: ${character.hair}
+Costume: ${character.costume}
+Description: ${character.description}
+
+IMPORTANT:
+Maintain the same character identity,
+same facial features, same hairstyle,
+same costume and same overall appearance
+in every scene.
+Do not change the character's face.
+`;
+}
 // ===============================
 // CHARACTER STUDIO
 // ===============================
