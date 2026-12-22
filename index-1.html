@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101020">
+<link rel="manifest" href="manifest.json">
+<title>AI Film Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">🎬 <span>AI FILM STUDIO</span></div>
+  <button id="installBtn" hidden>Install App</button>
+</header>
+
+<main>
+<section class="hero">
+  <p class="eyebrow">YOUR CREATIVE WORKSPACE</p>
+  <h1>உன் கற்பனைக்கு<br><em>திரைப்பட வடிவம்</em></h1>
+  <p>Script எழுதுங்கள் · Characters சேருங்கள் · Scenes அமைக்குங்கள் · Tamil voice கேளுங்கள்</p>
+</section>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="script">📝 Script</button>
+  <button class="tab" data-tab="character">🎭 Characters</button>
+  <button class="tab" data-tab="scenes">🎞️ Scenes</button>
+  <button class="tab" data-tab="voice">🗣️ Tamil Voice</button>
+  <button class="tab" data-tab="edit">✂️ Edit & Export</button>
+</nav>
+
+<section id="script" class="panel active">
+  <h2>📝 Script Writer</h2>
+  <p class="muted">கதையை எழுதுங்கள் அல்லது TXT கோப்பை upload செய்யுங்கள். Dialogue-ல் Character பெயரைத் தெளிவாகக் குறிப்பிடுங்கள்.</p>
+  <label>கதையின் தலைப்பு
+    <input id="title" placeholder="எ.கா. ஒரு அழகான பயணம்">
+  </label>
+  <label>Script கோப்பை Upload செய்யுங்கள் (.txt)
+    <input id="scriptFile" type="file" accept=".txt,text/plain">
+  </label>
+  <label>கதை / Script
+    <textarea id="story" rows="10" placeholder="உதாரணம்:
+அருண்: நீ எங்கே போகிறாய்?
+மீனா: நான் வீட்டிற்குப் போகிறேன்.
+குமார்: நானும் உங்களுடன் வருகிறேன்."></textarea>
+  </label>
+  <div class="row">
+    <label>வீடியோ நீளம்
+      <select id="duration">
+        <option>1 minute</option>
+        <option>3 minutes</option>
+        <option selected>10 minutes</option>
+      </select>
+    </label>
+    <label>வகை
+      <select id="genre">
+        <option>Cinematic</option><option>Short film</option>
+        <option>Documentary</option><option>Promo</option>
+        <option>Family story</option>
+      </select>
+    </label>
+  </div>
+  <button class="primary" id="makeScenes">🎬 Script-லிருந்து Scenes உருவாக்கு</button>
+  <p class="hint">குறிப்பு: Scene assignment இங்கு Character பெயர்கள் மற்றும் Dialogue label-களை வைத்து இயங்கும். பெயர் குறிப்பிடப்படாத கதாபாத்திரத்தை ஊகித்து சேர்க்காது.</p>
+</section>
+
+<section id="character" class="panel">
+  <h2>🎭 Character Studio</h2>
+  <p class="muted">ஒரு திரைப்படத்திற்கு அதிகபட்சம் 5 Characters சேர்க்கலாம். ஒவ்வொருவருக்கும் தனிப் புகைப்படம் மற்றும் விவரங்கள் சேமிக்கப்படும்.</p>
+  <div class="row">
+    <button class="primary" id="addCharacter">＋ Add Character</button>
+    <span id="characterCount" class="hint">0 / 5 Characters</span>
+  </div>
+  <div id="characterList" class="scene-list"></div>
+  <p class="hint">புகைப்படங்கள் இந்த browser-ல் சேமிக்கப்படும். சிறிய JPG/PNG புகைப்படங்களைப் பயன்படுத்துவது நல்லது.</p>
+</section>
+
+<section id="scenes" class="panel">
+  <h2>🎞️ Scene Builder</h2>
+  <p class="muted">ஒவ்வொரு Scene-லும் இடம்பெறும் Characters மற்றும் அவர்களின் Dialogue தனித்தனியாகக் காட்டப்படும்.</p>
+  <div class="row">
+    <input id="sceneName" placeholder="Scene பெயர்">
+    <button class="primary" id="addScene">＋ Scene சேர்க்க</button>
+  </div>
+  <div id="sceneList" class="scene-list"><div class="empty">இன்னும் காட்சிகள் இல்லை.</div></div>
+</section>
+
+<section id="voice" class="panel">
+  <h2>🗣️ Tamil Voice</h2>
+  <p class="muted">சாதனத்தில் கிடைக்கும் Text-to-Speech குரலில் உரையைக் கேட்கலாம்.</p>
+  <label>Voice-over உரை
+    <textarea id="voiceText" rows="6" placeholder="தமிழ் உரையை இங்கே paste செய்யுங்கள்..."></textarea>
+  </label>
+  <div class="row">
+    <label>குரல்<select id="voiceSelect"><option value="">Default Tamil voice</option></select></label>
+    <label>வேகம்<input id="rate" type="range" min=".7" max="1.2" step=".1" value="1"></label>
+  </div>
+  <div class="row">
+    <button class="primary" id="speak">▶ கேட்க</button>
+    <button class="secondary" id="stopSpeak">■ நிறுத்து</button>
+  </div>
+  <p class="hint" id="voiceStatus">Tamil voice கிடைப்பது உங்கள் Android/browser-ல் நிறுவப்பட்டுள்ள குரல்களைப் பொறுத்தது.</p>
+</section>
+
+<section id="edit" class="panel">
+  <h2>✂️ Edit & Export</h2>
+  <p class="muted">வீடியோ கிளிப்புகளைத் தேர்வு செய்து project விவரங்களை download செய்யலாம்.</p>
+  <label class="upload">📁 வீடியோ கிளிப்புகளைத் தேர்வு
+    <input id="clips" type="file" accept="video/*" multiple>
+  </label>
+  <div id="clipList" class="scene-list"></div>
+  <div class="row">
+    <label>Export quality
+      <select id="quality"><option>720p</option><option selected>1080p</option><option>4K (device/provider dependent)</option></select>
+    </label>
+  </div>
+  <button class="primary" id="saveProject">💾 Project JSON Download</button>
+  <p class="hint">இந்த version Script-ஐப் பிரித்து Character/Dialogue assignment மற்றும் image prompt text உருவாக்கும். உண்மையான AI படம்/வீடியோ உருவாக்கவும், ஒரே முகத்தை உறுதியாகப் பராமரிக்கவும் வெளிப்புற AI image/video API தேவை.</p>
+</section>
+
+<footer>AI FILM STUDIO · Multi-Character Starter PWA</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
