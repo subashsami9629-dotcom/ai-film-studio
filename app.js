@@ -231,69 +231,7 @@ try {
 }
 
 
-// ===============================
-// SCENE BUILDER
-// ===============================
 
-let scenes = [];
-
-function renderScenes() {
-
-    const box = $("sceneList");
-
-    box.innerHTML = "";
-
-    if (!scenes.length) {
-        box.innerHTML =
-            '<div class="empty">இன்னும் காட்சிகள் இல்லை.</div>';
-        return;
-    }
-
-    scenes.forEach((scene, index) => {
-
-        const div = document.createElement("div");
-        div.className = "scene";
-
-        const title = document.createElement("b");
-        title.textContent = `Scene ${index + 1}`;
-
-        // Scene Name
-        const name = document.createElement("input");
-        name.value = scene.name;
-        name.placeholder = "Scene title";
-
-        // Story Prompt
-        const prompt = document.createElement("textarea");
-        prompt.rows = 3;
-        prompt.value = scene.prompt;
-        prompt.placeholder = "Scene story and action";
-
-        // Image Prompt
-        const imageLabel = document.createElement("b");
-        imageLabel.textContent = "🖼️ AI Image Prompt";
-
-        const imagePrompt = document.createElement("textarea");
-        imagePrompt.rows = 6;
-        imagePrompt.value = scene.imagePrompt || "";
-        imagePrompt.placeholder = "Generated Image Prompt";
-
-        // Generate Button
-        const generate = document.createElement("button");
-        generate.className = "primary";
-        generate.textContent = "🎨 Generate Image Prompt";
-
-        generate.onclick = function () {
-
-            const character = getCharacterConsistency();
-
-            scene.imagePrompt = `
-Create a highly realistic cinematic movie image.
-
-SCENE:
-${scene.name}
-
-STORY:
-${scene.prompt}
 
 VISUAL STYLE:
 Professional film cinematography,
